@@ -26,6 +26,64 @@ example : mv ~/catkin_ws/src/linux_course_files/my_scripts ~/catkin_ws/src/linux
 to copy folder use ` cp -r my_scripts/ my_scripts_copy/`
 * `rm <file to remove>` used to remove file , to remove folder at -r tag like cp command , rm -r <file to remove>
 ** Unit 3**
+*`chmod  <groups to assign the permissions><permissions to assign/remove> <file/folder names>` used for giving permissions , chmod +x python file name for execution permissions
+*bash scripts - a bash script is a regular text file that contains a series of commands. These commands are a mixture of commands you would normally type yourself on the command line (such as the ones we have been reviewing, cd, ls, or cp) and also commands we could type on the command line, but generally wouldn't (you'll discover these over the next few pages). series of commands , cd/ls etc . Anything you can run normally on the command line can be put into a script and it will do exactly the same thing. Similarly, anything you can put into a script can also be run normally on the command line and it will do exactly the same thing.
+*bash scripts have .sh extension and the script starts with the line `#!/bin/bash`.
+*`echo <message>` is used to output anything.
+Example : 
+`
+#!/bin/bash
+
+ARG1=$1
+
+if [ $ARG1 == 'circle' ]; then
+    rosrun move_bb8_pkg move_bb8_circle.py
+
+elif [ $ARG1 == 'forward_backward' ]; then
+    rosrun move_bb8_pkg move_bb8_forward_backward.py
+
+elif [ $ARG1 == 'square' ]; then
+    rosrun move_bb8_pkg move_bb8_square.py
+`
+`#!/bin/bash
+
+ARG1=$1
+
+if [ $ARG1 == 'forward' ]; then
+    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: -0.1
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0"
+
+elif [ $ARG1 == 'rotate' ]; then
+    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.2"
+
+elif [ $ARG1 == 'stop' ]; then
+    rostopic pub /cmd_vel geometry_msgs/Twist "linear:
+  x: 0.0
+  y: 0.0
+  z: 0.0
+angular:
+  x: 0.0
+  y: 0.0
+  z: 0.0"
+`
+*bashrc - bash script is run when new shell is started.
+`source .bashrc ` used to run the bashrc
+`grep query` is used to search for query
+
+
 
 
 
